@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlixStream | Premium Streaming Platform</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts Outfit -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="main-header">
+    <div class="container header-container">
+      
+      <div class="nav-left">
+        <a href="#/" class="logo">FLIX<span>STREAM</span></a>
+        <ul class="nav-menu">
+          <li><a href="#/" class="nav-link active" data-route="home">Home</a></li>
+          <li><a href="#/movies" class="nav-link" data-route="movies">Movies</a></li>
+          <li><a href="#/tvshows" class="nav-link" data-route="tvshows">TV Shows</a></li>
+          <li><a href="#/categories" class="nav-link" data-route="categories">Categories</a></li>
+          <li><a href="#/about" class="nav-link" data-route="about">About</a></li>
+          <li><a href="#/contact" class="nav-link" data-route="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-right">
+        <!-- Search bar with instant suggestions -->
+        <div class="search-container">
+          <div class="search-wrapper">
+            <button class="search-btn" id="search-trigger" aria-label="Search button">
+              <i class="fas fa-search"></i>
+            </button>
+            <input type="text" class="search-input" id="search-bar" placeholder="Titles, genres, cast..." autocomplete="off">
+          </div>
+          <div class="search-dropdown" id="search-suggestions">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+
+        <!-- Wishlist / My List Icon -->
+        <a href="#/mylist" class="wishlist-icon-wrapper nav-link" data-route="mylist" title="My List">
+          <i class="far fa-heart" style="font-size: 1.15rem;"></i>
+          <span class="wishlist-badge" id="wishlist-counter">0</span>
+        </a>
+
+        <!-- Light/Dark Mode Switcher -->
+        <button class="theme-toggle" id="theme-btn" title="Toggle Theme" aria-label="Toggle Light/Dark Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Mobile Hamburg Menu -->
+        <button class="mobile-toggle-btn" id="menu-open-btn" aria-label="Open navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar panel -->
+  <aside class="mobile-sidebar" id="mobile-nav-panel">
+    <div class="mobile-sidebar-header">
+      <a href="#/" class="logo">FLIX<span>STREAM</span></a>
+      <button class="mobile-sidebar-close" id="menu-close-btn" aria-label="Close navigation menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <ul class="mobile-menu">
+      <li><a href="#/" class="mobile-link active" data-route="home">Home</a></li>
+      <li><a href="#/movies" class="mobile-link" data-route="movies">Movies</a></li>
+      <li><a href="#/tvshows" class="mobile-link" data-route="tvshows">TV Shows</a></li>
+      <li><a href="#/categories" class="mobile-link" data-route="categories">Categories</a></li>
+      <li><a href="#/about" class="mobile-link" data-route="about">About</a></li>
+      <li><a href="#/contact" class="mobile-link" data-route="contact">Contact</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Views Container -->
+  <main id="app-view">
+    <!-- Router renders views dynamically here -->
+  </main>
+
+  <!-- Trailer Player Popup Modal -->
+  <div class="modal-overlay" id="trailer-modal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close trailer video">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="video-ratio-wrapper">
+        <iframe id="trailer-video-player" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#/" class="logo">FLIX<span>STREAM</span></a>
+          <p class="footer-brand-text">
+            FlixStream is your ultimate OTT platform for premium movies, TV shows, and award-winning documentaries. Dive into limitless entertainment, anytime, anywhere.
+          </p>
+          <div class="social-links">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-heading">Browse</h4>
+          <ul class="footer-links">
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/movies">Movies</a></li>
+            <li><a href="#/tvshows">TV Shows</a></li>
+            <li><a href="#/categories">Categories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#/about">About Us</a></li>
+            <li><a href="#/contact">Contact Us</a></li>
+            <li><a href="#">FAQ & Help</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p class="footer-brand-text">Subscribe to get notified about upcoming movie launches and exclusive deals.</p>
+          <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email address for newsletter">
+            <button type="submit" class="newsletter-btn">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 FlixStream. All rights reserved. Built with HTML, CSS, and JS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
